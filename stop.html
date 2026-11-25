@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spearfish — Stop alert emails</title>
+<style>
+  :root {
+    --ink:#14202b; --ink-2:#41525f; --ink-3:#6d7f8b;
+    --ground:#ffffff; --panel:#f4f7f8; --rule:#d8e1e5;
+    --accent:#c04426; --ok:#2f7d5b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#e7eef1; --ink-2:#adbcc5; --ink-3:#7c8f9a;
+      --ground:#0e1a22; --panel:#152530; --rule:#263946;
+      --accent:#ff7a52; --ok:#5fc596;
+    }
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:0 20px 80px;
+    background:var(--ground); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  main { max-width:32rem; margin:0 auto; }
+  header { padding:56px 0 24px; border-bottom:2px solid var(--ink); margin-bottom:28px; }
+  .eyebrow { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; font-weight:600; }
+  h1 { font-size:1.8rem; line-height:1.15; letter-spacing:-.02em; margin:0; }
+  p { color:var(--ink-2); margin:0 0 14px; }
+  button {
+    font:inherit; font-weight:600; font-size:17px; width:100%; padding:14px 18px; margin:8px 0 18px;
+    border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer;
+  }
+  button:disabled { opacity:.6; cursor:default; }
+  .box { background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:16px 18px; margin:0 0 18px; }
+  .ok { color:var(--ok); font-weight:600; }
+  .err { color:var(--accent); font-weight:600; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--rule); color:var(--ink-3); font-size:14px; }
+  footer a { color:var(--accent); margin-right:16px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">Spearfish</p>
+  <h1 id="title">Stop alert emails</h1>
+</header>
+
+<p id="intro">Someone who uses Spearfish named this email address as their emergency contact. You get an email if they press SOS or are late back from a dive, with their last known position.</p>
+<p id="ask">If you don't want these emails, press the button. You won't get any more from Spearfish, whoever adds this address.</p>
+
+<div id="form">
+  <button id="stop" type="button">Stop these emails</button>
+</div>
+<div id="result" class="box" hidden><p id="msg" style="margin:0"></p></div>
+<p id="tell">The person who named you is shown in the app that their contact stopped the emails, so they can choose someone else.</p>
+
+<footer>
+  <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+</footer>
+</main>
+
+<script>
+  var FN = 'https://cawkffqjzjtdithdqyqi.supabase.co/functions/v1/contact-email-stop';
+  var fr = /^fr\b/i.test(navigator.language || '');
+  var T = fr ? {
+    title: 'Ne plus recevoir les e-mails d’alerte',
+    intro: 'Une personne qui utilise Spearfish a indiqué cette adresse comme contact d’urgence. Vous recevez un e-mail si elle appuie sur SOS ou tarde à revenir d’une plongée, avec sa dernière position connue.',
+    ask: 'Si vous ne souhaitez pas recevoir ces e-mails, appuyez sur le bouton. Vous n’en recevrez plus de Spearfish, quelle que soit la personne qui ajoute cette adresse.',
+    button: 'Ne plus recevoir ces e-mails',
+    tell: 'La personne qui a indiqué votre adresse voit dans l’application que les e-mails ont été arrêtés, et peut choisir quelqu’un d’autre.',
+    working: 'Un instant…',
+    done: 'C’est fait. Vous ne recevrez plus d’e-mails d’alerte de Spearfish.',
+    unknown: 'Ce lien ne correspond à aucune adresse. Elle a peut-être déjà été retirée : dans ce cas, rien ne vous sera envoyé.',
+    failed: 'Impossible pour le moment. Vérifiez votre connexion et réessayez.',
+    nolink: 'Ce lien est incomplet. Ouvrez celui qui figure en bas de l’e-mail.'
+  } : {
+    working: 'One moment…',
+    done: 'Done. You won’t get any more alert emails from Spearfish.',
+    unknown: 'This link doesn’t match any address. It may already have been removed, in which case nothing will be sent to it.',
+    failed: 'That didn’t work just now. Check your connection and try again.',
+    nolink: 'This link is incomplete. Open the one at the bottom of the email.'
+  };
+  if (fr) {
+    document.documentElement.lang = 'fr';
+    ['title', 'intro', 'ask', 'tell'].forEach(function (id) { document.getElementById(id).textContent = T[id]; });
+    document.getElementById('stop').textContent = T.button;
+  }
+
+  var token = new URLSearchParams(location.search).get('t');
+  var btn = document.getElementById('stop');
+  function show(text, cls) {
+    var box = document.getElementById('result');
+    var msg = document.getElementById('msg');
+    msg.textContent = text;
+    msg.className = cls || '';
+    box.hidden = false;
+  }
+  if (!token) { btn.disabled = true; show(T.nolink, 'err'); }
+
+  btn.addEventListener('click', function () {
+    btn.disabled = true;
+    show(T.working);
+    fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok && x.j.stopped) { document.getElementById('form').hidden = true; show(T.done, 'ok'); }
+        else if (x.ok) { document.getElementById('form').hidden = true; show(T.unknown); }
+        else { btn.disabled = false; show(T.failed, 'err'); }
+      })
+      .catch(function () { btn.disabled = false; show(T.failed, 'err'); });
+  });
+</script>
+</body>
+</html>
