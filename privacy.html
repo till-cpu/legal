@@ -60,7 +60,7 @@
 <header>
   <p class="eyebrow">Spearfish</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 3 October 2026</p>
+  <p class="updated">Last updated: 16 December 2026</p>
 </header>
 
 <p>Spearfish is a spearfishing app: it records your dive spots, your catches and your dives, and shows you sea conditions. This policy explains what it stores, where it goes, and how to get rid of it.</p>
@@ -86,20 +86,23 @@
 <p><strong>Your catches</strong> — species, weight, length, depth, date, your notes, and a photo if you add one.</p>
 <p><strong>Your dives</strong> — start and end time, the return time you set, the buddy you selected, the gear you chose, and — only if you turn on track recording — a position roughly once a minute while the app is open.</p>
 <p><strong>Your buddy for a dive</strong> — when you start a dive with a buddy, they are told you are going in and when you are due back, and their app shows that while the dive runs. If you have not ended or extended the dive 15 minutes after the return time you set, they are sent an alert with your name, how late you are, your last recorded position if you were recording your track, and your emergency contact if you have added one; their app then shows the same. When you end or extend the dive, they are told you have checked in. Nobody else is told, and nothing is sent for a dive where you chose no buddy — you get a reminder at your return time, and that is all.</p>
-<p><strong>Your emergency contact</strong> — optional. The name and phone number of someone you choose, to be called if a dive goes wrong. Nobody can see it but you, except your buddy once a dive runs overdue (above) and your buddies if you send an SOS (below). It is someone else’s number: please tell them you have added it. It goes when you remove it or delete your account.</p>
+<p><strong>Your emergency contact</strong> — optional. The name and phone number of someone you choose, to be called if a dive goes wrong, and their email address if you add one. Nobody can see it but you, except your buddy once a dive runs overdue (above) and your buddies if you send an SOS (below). It is someone else’s number: please tell them you have added it. It goes when you remove it or delete your account.</p>
+<p><strong>Emails to your emergency contact</strong> — only if you add their email address. They get one email saying you have named them, then one if you send an SOS or a dive runs overdue, with your name and your last known position, and one when you check in or call the SOS off. Every email has a link to stop them. If they use it, their address is kept on a list so that Spearfish never emails it again, whoever adds it, and your app tells you so you can choose someone else.</p>
 <p><strong>An SOS</strong> — if you send one, every accepted buddy is sent an alert with your name, your position if your phone has one (otherwise your dive’s last recorded position), and your emergency contact. Their app shows it until you call it off, and they are told when you do. If you text or call your emergency contact from the SOS screen, that happens on your phone, through your own messaging or phone app: Spearfish does not see or keep the message.</p>
+<p><strong>Visibility reports</strong> — optional. After a dive you can say how far you could see. It is kept with the dive, with its position <strong>snapped to about 2 km on your phone</strong>. For the next 48 hours, signed-in users looking at that stretch of water see the visibility and how long ago it was reported, never who reported it or the spot.</p>
 <p><strong>Your messages and buddies</strong> — buddy requests, groups you belong to, and the messages you send. Messages are stored so they can be delivered and re-read.</p>
 <p><strong>Your devices</strong> — if you allow notifications, a push token for each phone you sign in on. It is an address for delivering alerts, such as a buddy’s dive running overdue, and is used for nothing else. It is removed when you sign out on that phone, and a phone that has not opened Spearfish for 60 days is forgotten.</p>
 <p><strong>On your phone</strong> — so the app works where there is no signal, it keeps a copy of your spots, catches, buddies and gear on your phone, and holds anything you save at sea — a spot, a catch and its photo, a dive and its track — until it can be sent. That copy is removed when you delete your account.</p>
 <p><strong>Reports and blocks</strong> — if you report something, the report records who sent it, whose content it is, the reason, and a copy of the reported message or entry, so it can still be reviewed if the original is deleted. Only the developer sees reports, and the person reported is never told who reported them. If you block someone, that is stored too, and only you can see it.</p>
 
 <h2>Location</h2>
-<p>Spearfish asks for location for five things:</p>
+<p>Spearfish asks for location for six things:</p>
 <ul>
-  <li><strong>Sea conditions</strong> — to show swell, wind and tide where you are. Your coordinates are <strong>rounded to about 1.1 km</strong> before being sent to the forecast provider, so the request never carries your precise position.</li>
+  <li><strong>Sea conditions and the visibility forecast</strong> — to show swell, wind, tide and likely visibility where you are or at a spot. Your coordinates are <strong>rounded to about 1.1 km</strong> before being sent to the forecast provider, so the request never carries your precise position. The visibility forecast also fetches the sea-bed depth for an area about 20 km across around that rounded position.</li>
   <li><strong>Showing you on the chart</strong> — your position centres the map and is drawn on it, on your phone. It is not stored or sent; the map providers listed below only see which area of the map is on your screen, or which area you download to keep for use without signal.</li>
   <li><strong>Recording a dive track</strong> — only when you switch it on for a dive.</li>
   <li><strong>Sending an SOS</strong> — your position at that moment, to your accepted buddies, and in the text to your emergency contact if you send one.</li>
+  <li><strong>Reporting visibility</strong> — only if you report it after a dive: the dive’s position, snapped to about 2 km before it is stored (above).</li>
   <li><strong>Putting a catch on the buddies map</strong> — only if you tick that box for a specific catch. Coordinates are <strong>rounded to about 1.1 km on your device before they are stored</strong>, so the exact spot never leaves your phone.</li>
 </ul>
 <p>Location is collected only while the app is open. Spearfish does not track you in the background.</p>
@@ -114,6 +117,7 @@
   <li>when you start a dive with a buddy, that buddy: your name and when you are due back</li>
   <li>if a dive runs overdue, the buddy you chose for it: your name, how late you are, your last recorded position, and your emergency contact</li>
   <li>if you send an SOS, your accepted buddies: your name, your position and your emergency contact</li>
+  <li>visibility you report after a dive: how far you could see and when, near that stretch of water (about 2 km), for 48 hours, without your name</li>
   <li>your profile — display name, photo, region and level are visible to other signed-in users</li>
 </ul>
 
@@ -126,7 +130,9 @@
   <tr><td>Open-Meteo</td><td>Coordinates rounded to ~1.1 km</td><td>Sea and weather forecasts</td></tr>
   <tr><td>Expo</td><td>Your push token and the text of each alert</td><td>To deliver notifications</td></tr>
   <tr><td>Google (Firebase Cloud Messaging)</td><td>Your push token and the text of each alert, on Android</td><td>Android delivers every app’s notifications through it</td></tr>
-  <tr><td>Esri (ArcGIS), OpenFreeMap, OpenSeaMap, NOAA</td><td>The map area you are viewing</td><td>To draw the map and its depths</td></tr>
+  <tr><td>Esri (ArcGIS), OpenFreeMap, OpenSeaMap, NOAA</td><td>The map area you are viewing; for the visibility forecast, an area about 20 km across around a position rounded to ~1.1 km</td><td>To draw the map and its depths</td></tr>
+  <tr><td>OpenStreetMap (Overpass) and Wikidata</td><td>The map area you are viewing, as squares about 100 km across</td><td>To show known wrecks on the map</td></tr>
+  <tr><td>Resend</td><td>Your emergency contact’s email address and the text of each email to them (your name and last known position)</td><td>To email your emergency contact, only if you added their email</td></tr>
 </table>
 </div>
 <p>Nothing is sold, rented or shared for advertising. There is no advertising in Spearfish.</p>
@@ -151,7 +157,7 @@
 <p>Your data is kept until you delete it. Deleting your account removes everything immediately and permanently. A report is kept for as long as it takes to deal with it.</p>
 
 <h2 id="delete-account">Deleting your account</h2>
-<p>In the app: <strong>Me → Delete account</strong>. It asks twice, then removes your profile, spots, catches, photos, dives, tracks, gear, buddy connections, group memberships, messages, notification registrations, blocks and the reports you filed. This cannot be undone and we cannot recover it for you afterwards.</p>
+<p>In the app: <strong>Me → Delete account</strong>. It asks twice, then removes your profile, spots, catches, photos, dives, tracks, gear, buddy connections, group memberships, messages, your emergency contact, notification registrations, blocks and the reports you filed. This cannot be undone and we cannot recover it for you afterwards.</p>
 <p><strong>No longer have the app?</strong> Email <a href="mailto:louesse.till@gmail.com">louesse.till@gmail.com</a> from the address you sign in with and ask for your Spearfish account to be deleted. Everything listed above is deleted within 30 days, and you get a reply when it is done.</p>
 
 <h2>Children</h2>
